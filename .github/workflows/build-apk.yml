@@ -36,6 +36,10 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Enable Android Foreground Service & WakeLock
+        run: |
+          python3 scripts/setup-android-bg.py
+
       - name: Build Debug APK
         run: |
           cd android
